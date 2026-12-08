@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Qué personaje de Naruto eres?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <!-- Start screen -->
+    <section class="screen screen--start" id="screen-start">
+      <div class="scroll">
+        <span class="scroll__rod scroll__rod--top" aria-hidden="true"></span>
+        <p class="eyebrow">Test de personalidad ninja</p>
+        <h1 class="title" tabindex="-1">¿Qué personaje de Naruto eres?</h1>
+        <p class="lead">Responde 8 preguntas rápidas y descubre con qué ninja compartes más.</p>
+        <button type="button" class="btn btn--primary" id="btn-start">Comenzar</button>
+        <p class="last-result" id="last-result" hidden>Tu último resultado: <strong id="last-result-name"></strong></p>
+        <span class="scroll__rod scroll__rod--bottom" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <!-- Question screen -->
+    <section class="screen screen--question" id="screen-question" hidden>
+      <div class="topbar">
+        <button type="button" class="btn btn--ghost" id="btn-back">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>
+          Atrás
+        </button>
+        <p class="counter" id="counter" aria-hidden="true"></p>
+      </div>
+      <div class="progress" role="progressbar" id="progress" aria-valuemin="1" aria-valuemax="8">
+        <div class="progress__fill" id="progress-fill"></div>
+      </div>
+      <div class="question" id="question">
+        <h2 class="question__title" id="question-title" tabindex="-1"></h2>
+        <div class="options" role="group" aria-labelledby="question-title" id="options"></div>
+      </div>
+    </section>
+
+    <!-- Result screen -->
+    <section class="screen screen--result" id="screen-result" hidden>
+      <div class="avatar" id="result-emoji" aria-hidden="true"></div>
+      <p class="eyebrow eyebrow--light">Te pareces a…</p>
+      <h1 class="result-name" id="result-name" tabindex="-1"></h1>
+      <p class="result-desc" id="result-desc"></p>
+      <div class="scroll scroll--affinity">
+        <span class="scroll__rod scroll__rod--top" aria-hidden="true"></span>
+        <h2 class="affinity__title">Tu afinidad</h2>
+        <ul class="affinity" id="affinity"></ul>
+        <span class="scroll__rod scroll__rod--bottom" aria-hidden="true"></span>
+      </div>
+      <button type="button" class="btn btn--light" id="btn-restart">Repetir test</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
