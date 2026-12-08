@@ -19,3 +19,11 @@ assert.strictEqual(computeResult([0, 0], q).winner, "sasuke"); // 1-1, sasuke go
 assert.deepStrictEqual(computeResult([]).top.map((t) => t.percent), [0, 0, 0]);
 
 console.log("ok");
+
+// Every character has the full educational profile.
+const { CHARACTERS } = require("./app.js");
+for (const [id, c] of Object.entries(CHARACTERS)) {
+  for (const key of ["traits", "strengths", "growth"]) assert.ok(c[key].length > 0, `${id}.${key}`);
+  assert.ok(c.reflection, `${id}.reflection`);
+}
+console.log("profile ok");

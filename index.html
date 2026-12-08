@@ -14,7 +14,8 @@
         <span class="scroll__rod scroll__rod--top" aria-hidden="true"></span>
         <p class="eyebrow">Test de personalidad ninja</p>
         <h1 class="title" tabindex="-1">¿Qué personaje de Naruto eres?</h1>
-        <p class="lead">Responde 8 preguntas rápidas y descubre con qué ninja compartes más.</p>
+        <p class="lead">Una herramienta para conocerte mejor: 8 preguntas sobre cómo enfrentas la presión, la lealtad, la ambición y el trabajo en equipo. Al final verás tus rasgos, fortalezas, puntos a trabajar y una reflexión práctica.</p>
+        <p class="note">No hay respuestas correctas ni puntajes: elige lo que más se parezca a ti.</p>
         <button type="button" class="btn btn--primary" id="btn-start">Comenzar</button>
         <p class="last-result" id="last-result" hidden>Tu último resultado: <strong id="last-result-name"></strong></p>
         <span class="scroll__rod scroll__rod--bottom" aria-hidden="true"></span>
@@ -45,6 +46,18 @@
       <p class="eyebrow eyebrow--light">Te pareces a…</p>
       <h1 class="result-name" id="result-name" tabindex="-1"></h1>
       <p class="result-desc" id="result-desc"></p>
+      <div class="scroll scroll--affinity profile">
+        <span class="scroll__rod scroll__rod--top" aria-hidden="true"></span>
+        <h2 class="affinity__title">Rasgos que predominan en ti</h2>
+        <ul class="profile__tags" id="profile-traits"></ul>
+        <h2 class="affinity__title">Tus fortalezas</h2>
+        <ul class="profile__list" id="profile-strengths"></ul>
+        <h2 class="affinity__title">Puntos a trabajar</h2>
+        <ul class="profile__list" id="profile-growth"></ul>
+        <h2 class="affinity__title">Reflexión para tu día a día</h2>
+        <p class="profile__reflection" id="profile-reflection"></p>
+        <span class="scroll__rod scroll__rod--bottom" aria-hidden="true"></span>
+      </div>
       <div class="scroll scroll--affinity">
         <span class="scroll__rod scroll__rod--top" aria-hidden="true"></span>
         <h2 class="affinity__title">Tu afinidad</h2>
@@ -53,6 +66,9 @@
       </div>
       <button type="button" class="btn btn--light" id="btn-restart">Repetir test</button>
     </section>
+    <footer class="footer">
+    <p>Herramienta educativa de autoconocimiento, no un diagnóstico psicológico. Totalmente gratuita: sin cobros ni compras internas. Tus respuestas no salen de tu navegador.</p>
+    </footer>
   </main>
   <script src="app.js"></script>
 </body>

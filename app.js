@@ -5,26 +5,50 @@ const CHARACTERS = {
   naruto: {
     name: "Naruto", emoji: "🍜", color: "#A84A0C",
     desc: "Nunca te rindes y contagias tu energía a todos. Crees en las personas incluso cuando nadie más lo hace, y conviertes cada caída en impulso.",
+    traits: ["Perseverancia", "Optimismo", "Empatía"],
+    strengths: ["Te levantas rápido después de un fracaso.", "Motivas a otros con tu ejemplo.", "Confías en las personas y eso las hace crecer."],
+    growth: ["Actuar antes de pensar bajo presión.", "Buscar demasiado la aprobación de los demás."],
+    reflection: "Antes de lanzarte a resolver algo hoy, tómate un minuto para preguntarte: ¿cuál es el primer paso más inteligente, no solo el más rápido?",
   },
   sasuke: {
     name: "Sasuke", emoji: "⚡", color: "#2B2D5C",
     desc: "Eres determinado, independiente y muy exigente contigo. Cuando te pones una meta vas por ella sin distracciones, aunque te cueste pedir ayuda.",
+    traits: ["Determinación", "Independencia", "Autoexigencia"],
+    strengths: ["Te enfocas en tus metas sin distraerte.", "Aprendes rápido y apuntas alto.", "Eres leal a quienes se ganan tu confianza."],
+    growth: ["Pedir ayuda sin sentirlo como una debilidad.", "No aislarte cuando algo te duele o te frustra."],
+    reflection: "Elige una meta en la que estés trabajando y comparte una parte con alguien de confianza. Hacerlo en equipo no te quita mérito.",
   },
   sakura: {
     name: "Sakura", emoji: "🌸", color: "#A3365F",
     desc: "Combinas inteligencia y fuerza de carácter. Te preparas a fondo, cuidas a los tuyos y cuando llega el momento demuestras de lo que eres capaz.",
+    traits: ["Inteligencia", "Fuerza de carácter", "Cuidado de los demás"],
+    strengths: ["Te preparas a fondo antes de actuar.", "Combinas cabeza y corazón al decidir.", "Creces mucho cuando alguien te reta."],
+    growth: ["Compararte con otros y dudar de tu propio avance.", "Exigirte de más hasta agotarte."],
+    reflection: "Al final del día, anota una cosa que hiciste bien. Reconocer tu progreso también es parte de entrenar.",
   },
   kakashi: {
     name: "Kakashi", emoji: "📖", color: "#4A5560",
     desc: "Mantienes la calma cuando todo se complica. Aprendes observando, guías sin imponerte y detrás de tu aire relajado hay alguien muy leal y atento.",
+    traits: ["Calma", "Observación", "Lealtad"],
+    strengths: ["Mantienes la cabeza fría en momentos de presión.", "Guías a otros sin imponerte.", "Aprendes de la experiencia, incluso de la difícil."],
+    growth: ["Postergar lo que no te apetece hacer.", "Guardarte lo que sientes detrás de una actitud relajada."],
+    reflection: "Identifica una tarea que llevas días aplazando y dale solo 15 minutos hoy. Empezar pesa menos que seguir pensándolo.",
   },
   hinata: {
     name: "Hinata", emoji: "🌙", color: "#5B4A8A",
     desc: "Eres amable, constante y más valiente de lo que crees. Escuchas antes de hablar y tu fuerza crece en silencio, paso a paso.",
+    traits: ["Amabilidad", "Constancia", "Valentía silenciosa"],
+    strengths: ["Sabes escuchar de verdad.", "Eres constante aunque nadie te esté mirando.", "Proteges a los tuyos cuando más importa."],
+    growth: ["Expresar tu opinión aunque te dé miedo.", "Confiar en tu valor sin esperar que otros lo validen."],
+    reflection: "Hoy, en una conversación, di en voz alta algo que normalmente te guardarías. Tu voz también suma.",
   },
   shikamaru: {
     name: "Shikamaru", emoji: "☁️", color: "#3E5641",
     desc: "Eres un estratega nato. Prefieres la tranquilidad, pero cuando hay un problema lo resuelves pensando diez jugadas por delante.",
+    traits: ["Pensamiento estratégico", "Calma", "Sentido práctico"],
+    strengths: ["Ves el problema completo antes de actuar.", "Encuentras soluciones eficientes.", "Mantienes al grupo en calma con tu lógica."],
+    growth: ["Evitar el esfuerzo cuando algo te parece un fastidio.", "Quedarte en el análisis sin pasar a la acción."],
+    reflection: "Cuando algo te dé pereza hoy, piensa en a quién ayuda que lo hagas. A veces el mejor plan es simplemente empezar.",
   },
 };
 
@@ -219,6 +243,11 @@ function initApp() {
     $("result-emoji").textContent = char.emoji;
     $("result-name").textContent = char.name;
     $("result-desc").textContent = char.desc;
+    const toItems = (list) => list.map((text) => Object.assign(document.createElement("li"), { textContent: text }));
+    $("profile-traits").replaceChildren(...toItems(char.traits));
+    $("profile-strengths").replaceChildren(...toItems(char.strengths));
+    $("profile-growth").replaceChildren(...toItems(char.growth));
+    $("profile-reflection").textContent = char.reflection;
     $("affinity").replaceChildren(...top.map(({ id, percent }) => {
       const li = document.createElement("li");
       li.innerHTML = `
